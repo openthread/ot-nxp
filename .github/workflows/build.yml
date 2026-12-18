@@ -65,7 +65,7 @@ jobs:
     runs-on: ubuntu-24.04
     strategy:
       matrix:
-        gcc_ver: [5, 6, 7, 9]
+        gcc_ver: [7, 9]
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
@@ -93,14 +93,13 @@ jobs:
 
     - name: Cache K32W1 SDK
       id: cache-k32w1-sdk
-      if: ${{ matrix.gcc_ver >= 6 }}
       uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: /tmp/sdk_k32w1
         key: ${{ runner.os }}-nxp-sdk-k32w1-v1-f29ee95c3a99d4b1d8e0ad9347b1201b9f6d688ff39af07b691628f63d86fc93
 
     - name: Update K32W1 SDK
-      if: ${{ matrix.gcc_ver >= 6 && steps.cache-k32w1-sdk.outputs.cache-hit != 'true' }}
+      if: ${{ steps.cache-k32w1-sdk.outputs.cache-hit != 'true' }}
       env:
         SDK_URL: https://cache.nxp.com/lgfiles/bsps/SDK_2_12_6_K32W148-EVK.zip
         SDK_SHA256: f29ee95c3a99d4b1d8e0ad9347b1201b9f6d688ff39af07b691628f63d86fc93
