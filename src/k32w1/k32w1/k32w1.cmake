@@ -53,7 +53,7 @@ add_library(openthread-k32w1
 set_target_properties(openthread-k32w1
     PROPERTIES
         C_STANDARD 99
-        CXX_STANDARD 11
+        CXX_STANDARD 17
 )
 
 

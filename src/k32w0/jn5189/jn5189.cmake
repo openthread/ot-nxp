@@ -41,7 +41,7 @@ add_library(openthread-jn5189
 set_target_properties(openthread-jn5189
     PROPERTIES
         C_STANDARD 99
-        CXX_STANDARD 11
+        CXX_STANDARD 17
 )
 
 target_link_libraries(openthread-jn5189
