@@ -64,9 +64,9 @@ set(CMAKE_OBJCOPY ${TOOLCHAIN_BIN_DIR}${TARGET_TRIPLET}-objcopy CACHE INTERNAL "
 set(CMAKE_OBJDUMP ${TOOLCHAIN_BIN_DIR}${TARGET_TRIPLET}-objdump CACHE INTERNAL "objdump tool")
 
 set(COMMON_C_FLAGS                 "-mthumb -fdata-sections -ffunction-sections -mcpu=cortex-m7 -mfloat-abi=hard")
-set(COMMON_C_FLAGS                 "${COMMON_C_FLAGS} -Wall -mfpu=fpv5-d16 -fno-common -ffreestanding -fno-builtin -mapcs")
+set(COMMON_C_FLAGS                 "${COMMON_C_FLAGS} -Wall -mfpu=fpv5-d16 -fno-common -fno-builtin -mapcs")
 
-set(CMAKE_C_FLAGS_INIT             "${COMMON_C_FLAGS} -std=gnu99")
+set(CMAKE_C_FLAGS_INIT             "${COMMON_C_FLAGS} -std=gnu99 -ffreestanding")
 
 set(CMAKE_CXX_FLAGS_INIT           "${COMMON_C_FLAGS} -fno-exceptions -fno-rtti -MMD -MP")
 set(CMAKE_ASM_FLAGS_INIT           "${COMMON_C_FLAGS}")
